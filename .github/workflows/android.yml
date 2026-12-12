@@ -1,0 +1,68 @@
+name: Build Nova AI APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build release APK
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Prepare APK
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/release/app-release.apk release/NovaAI-1.0.0.apk
+          ls -lh release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaAI-APK
+          path: release/NovaAI-1.0.0.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Nova AI — build ${{ github.run_number }}
+          body: |
+            تطبيق **Nova AI** للدردشة مع مزوّدك المفضل.
+
+            - واجهة عربية أصلية مبنية بـ Kotlin وJetpack Compose.
+            - دعم OpenAI وOpenRouter وNVIDIA وGrok وDeepSeek وGoogle Gemini.
+            - إضافة رابط API ومفتاح وموديل خاص في أي وقت.
+            - بث الردود مباشرة، حفظ المحادثات، وأيقونة وشاشة بداية.
+
+            نزّل ملف `NovaAI-1.0.0.apk` من الأسفل وثبّته على أندرويد 8 أو أحدث.
+          files: release/NovaAI-1.0.0.apk
+          generate_release_notes: true
+          make_latest: true

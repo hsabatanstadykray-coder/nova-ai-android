@@ -1,0 +1,2 @@
+# Use this only for local Android Studio builds.
+sdk.dir=/path/to/Android/Sdk
