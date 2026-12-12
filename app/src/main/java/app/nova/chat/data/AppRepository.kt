@@ -83,7 +83,9 @@ class AppRepository(context: Context) {
         root.put("exportedAt", System.currentTimeMillis())
 
         val providerArray = JSONArray()
-        loadProviders().forEach { providerArray.put(providerToJson(it)) }
+        loadProviders().forEach {
+            providerArray.put(providerToJson(it).put("apiKey", ""))
+        }
         root.put("providers", providerArray)
 
         val chatArray = JSONArray()

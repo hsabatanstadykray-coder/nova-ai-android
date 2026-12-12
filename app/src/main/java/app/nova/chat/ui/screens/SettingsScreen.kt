@@ -383,7 +383,7 @@ fun SettingsScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("نسخة احتياطية", style = MaterialTheme.typography.titleMedium)
                                 Text(
-                                    "${viewModel.chats.size} محادثة · ${formatBytes(storage)}",
+                                    "${viewModel.chats.size} محادثة · ${formatBytes(storage)} · بدون مفاتيح",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

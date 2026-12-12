@@ -182,7 +182,7 @@ fun ProviderEditorScreen(
                                 StatusDot(configured = apiKey.isNotBlank() || baseUrl.contains("localhost") || baseUrl.contains("127.0.0.1"))
                                 Spacer(Modifier.width(5.dp))
                                 Text(
-                                    if (apiKey.isNotBlank()) "المفتاح مضافة" else "بانتظار مفتاح API",
+                                    if (apiKey.isNotBlank()) "تمت إضافة المفتاح" else "بانتظار مفتاح API",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
